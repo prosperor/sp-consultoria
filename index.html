@@ -3,17 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SP Consultoria — Infraestrutura de tecnologia e operação do serviço Napolip Backup.">
-  <title>SP Consultoria — Soluções em Tecnologia e Infraestrutura</title>
+  <meta name="description" content="SP Consultoria — Operação do serviço Napolip Backup.">
+  <title>SP Consultoria</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --border: #dfe5ef;
-      --text: #182230;
-      --muted: #556275;
-      --primary: #1a56db;
-      --primary-soft: #eaf1ff;
+      --bg-base: #f7f9fc;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --accent-cyan: #0891b2;
+      --accent-indigo: #4f46e5;
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.58));
+      --glass-bg-soft: rgba(255, 255, 255, 0.6);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --glass-ring: rgba(148, 163, 184, 0.22);
+      --shadow-glass:
+        0 10px 32px rgba(15, 23, 42, 0.06),
+        0 2px 8px rgba(37, 99, 235, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     * {
@@ -22,21 +29,36 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
-      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 42%),
+        radial-gradient(circle at 86% 18%, rgba(129, 140, 248, 0.20) 0%, rgba(129, 140, 248, 0) 40%),
+        radial-gradient(circle at 75% 84%, rgba(45, 212, 191, 0.16) 0%, rgba(45, 212, 191, 0) 42%),
+        radial-gradient(circle at 18% 82%, rgba(96, 165, 250, 0.15) 0%, rgba(96, 165, 250, 0) 38%);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
     }
 
     .nav-inner {
       max-width: 880px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -45,47 +67,96 @@
     }
 
     .brand {
-      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.08rem;
       font-weight: 700;
+      letter-spacing: -0.01em;
       color: var(--text);
       text-decoration: none;
     }
 
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #06b6d4, #2563eb, #6366f1);
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
+    }
+
     nav a {
+      display: inline-block;
       color: var(--primary);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
     }
 
     nav a:hover {
-      text-decoration: underline;
+      background: rgba(239, 246, 255, 0.95);
+      border-color: rgba(37, 99, 235, 0.32);
+      transform: translateY(-1px);
     }
 
     main {
+      width: 100%;
       max-width: 880px;
-      margin: 32px auto;
+      margin: 34px auto;
       padding: 0 20px;
       display: grid;
       gap: 20px;
+      flex: 1;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-ring);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-glass);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0369a1;
+      background: linear-gradient(135deg, rgba(224, 242, 254, 0.9), rgba(224, 231, 255, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      margin: 0 0 10px;
-      font-size: 1.65rem;
-      line-height: 1.25;
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f172a 20%, #1d4ed8 75%, #0891b2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     h2 {
       margin: 0 0 12px;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
     }
 
     p {
@@ -96,45 +167,91 @@
       margin-bottom: 0;
     }
 
+    .lead {
+      font-size: 1.03rem;
+      color: #334155;
+      font-weight: 500;
+    }
+
     .muted {
       color: var(--muted);
     }
 
     .service-item {
-      padding: 14px 16px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-top: 12px;
+      padding: 18px 20px;
+      background: var(--glass-bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      outline: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 16px;
+      margin-top: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
     }
 
     .service-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-weight: 700;
-      margin-bottom: 4px;
+      font-size: 1.04rem;
+      margin-bottom: 6px;
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 2px 8px;
+      color: #1d4ed8;
+      background: linear-gradient(135deg, rgba(219, 234, 254, 0.95), rgba(224, 242, 254, 0.95));
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      padding: 2px 10px;
       border-radius: 999px;
-      margin-left: 6px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px rgba(37, 99, 235, 0.05);
+      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .contact-pill:hover {
+      background: rgba(239, 246, 255, 0.96);
+      border-color: rgba(37, 99, 235, 0.35);
+      transform: translateY(-1px);
     }
 
     footer {
+      width: 100%;
       max-width: 880px;
-      margin: 28px auto 40px;
-      padding: 16px 20px 0;
-      border-top: 1px solid var(--border);
+      margin: 8px auto 32px;
+      padding: 16px 24px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -147,12 +264,26 @@
     footer a:hover {
       text-decoration: underline;
     }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px;
+        border-radius: 18px;
+      }
+
+      footer {
+        width: calc(100% - 40px);
+      }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-inner">
-      <a class="brand" href="./">SP Consultoria</a>
+      <a class="brand" href="./">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SP Consultoria</span>
+      </a>
       <nav aria-label="Navegação principal">
         <a href="./privacidade.html">Política de Privacidade</a>
       </nav>
@@ -162,46 +293,40 @@
   <main>
     <section class="card">
       <h1>SP Consultoria</h1>
-      <p class="muted">
-        Soluções em tecnologia, automação e infraestrutura de sistemas.
-      </p>
-      <p>
-        Responsável pelo desenvolvimento e operação do serviço em nuvem <strong>Napolip Backup</strong>,
-        focado em confiabilidade, segurança de dados e rotinas automatizadas de cópia de segurança.
+      <p class="lead">
+        Operação do serviço de backup em nuvem <strong>Napolip Backup</strong>.
       </p>
     </section>
 
     <section class="card">
-      <h2>Serviço em Operação</h2>
+      <h2>Serviço</h2>
 
       <div class="service-item">
         <div class="service-title">
-          Napolip Backup <span class="badge">Infraestrutura</span>
+          <span>Napolip Backup</span>
+          <span class="badge">Ativo</span>
         </div>
         <p class="muted">
-          Serviço automatizado de cópia de segurança e armazenamento em nuvem para bancos de dados,
-          operando com transmissão criptografada (HTTPS) e acesso restrito via OAuth 2.0 ao repositório
-          autorizado do administrador.
+          Cópia de segurança automatizada para bancos de dados, com envio via HTTPS e
+          armazenamento restrito via OAuth 2.0 no Google Drive autorizado pelo administrador.
         </p>
       </div>
     </section>
 
     <section class="card">
-      <h2>Contato e Suporte</h2>
-      <p>
-        Para dúvidas técnicas, suporte operacional ou solicitações relacionadas à privacidade e dados:
+      <h2>Contato</h2>
+      <p class="muted">
+        Suporte técnico e solicitações relacionadas a dados:
       </p>
-      <p>
-        <strong>E-mails:</strong>
-        <a href="mailto:gabrielprosperorealizador@gmail.com">gabrielprosperorealizador@gmail.com</a>
-        &nbsp;|&nbsp;
-        <a href="mailto:samuel20018@gmail.com">samuel20018@gmail.com</a>
-      </p>
+      <div class="contact-links">
+        <a class="contact-pill" href="mailto:gabrielprosperorealizador@gmail.com">gabrielprosperorealizador@gmail.com</a>
+        <a class="contact-pill" href="mailto:samuel20018@gmail.com">samuel20018@gmail.com</a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <span>SP Consultoria — Infraestrutura e Automação</span>
+    <span>SP Consultoria</span>
     <a href="./privacidade.html">Política de Privacidade</a>
   </footer>
 </body>
